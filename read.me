@@ -1,0 +1,48 @@
+-- 1. Create appointments Table
+CREATE TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_id VARCHAR(50) NOT NULL, -- Links to the student's ID (or User ID)
+    counselor VARCHAR(100) DEFAULT 'Assigned Counselor',
+    datetime DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending', -- 'pending', 'confirmed', 'cancelled', 'completed'
+    booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    
+    INDEX (author_id),
+    INDEX (datetime),
+    INDEX (status)
+);
+
+-- 2. Create full_concerns Table (Confidential Details)
+CREATE TABLE full_concerns (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_id VARCHAR(50) NOT NULL, -- Links to the student's ID (or User ID)
+    concern_type VARCHAR(50) NOT NULL, 
+    detail TEXT NOT NULL, -- The main body of the student's concern
+    preferred_contact VARCHAR(100) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'new', -- 'new', 'in-progress', 'resolved'
+    submission_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    INDEX (author_id),
+    INDEX (concern_type),
+    INDEX (status)
+);
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    
+    -- The Unique Identifier used throughout the application (e.g., in session variable)
+    student_id VARCHAR(50) NOT NULL UNIQUE, 
+    
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    
+    -- IMPORTANT: Always store hashed passwords, never plaintext! Use a type like VARCHAR(255) 
+    -- to accommodate modern, secure hashing algorithms (like PHP's password_hash() output).
+    password_hash VARCHAR(255) NOT NULL, 
+    
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Indexing student_id for faster lookups during sign-in and when joining tables
+    INDEX (student_id),
+    INDEX (email)
+);
